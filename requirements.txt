@@ -9,3 +9,4 @@ matplotlib
 scikit-learn
 numpy
 requests
+openai>=1.14.0
