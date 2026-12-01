@@ -96,38 +96,4 @@ with col3:
         options=[
             "격식체 (~했습니다 / ~합니다) - 공식 제출용",
             "부드러운 해요체 (~했어요 / ~해요) - 친근한 공유용",
-            "간결한 평어체 (~했다 / ~한다) - 에세이·일기용"
-        ]
-    )
-
-# 2. 선택 사항: 간단한 초안/메모 입력
-user_memo = st.text_area(
-    "📝 간단하게 포함하고 싶은 내용이나 느낀 점 (선택사항)",
-    placeholder="비워두셔도 AI가 교육 주제와 선택한 단어에 맞춰 자연스럽게 작성합니다.\n(예: 강사님의 사례가 인상 깊었고, 팀원들과 소통하는 법을 배워 현업에 적용해보고 싶다.)",
-    height=100
-)
-
-st.divider()
-
-# 3. 40개 단어 선택 영역
-st.subheader("🎯 소감문에 포함할 핵심 단어 선택 (최소 4개 ~ 최대 10개)")
-st.caption("각 단어의 뜻을 참고하여 소감문에 녹여내고 싶은 단어를 체크해주세요.")
-
-selected_words = []
-tabs = st.tabs(list(WORD_CATEGORIES.keys()))
-
-for idx, (category, words_dict) in enumerate(WORD_CATEGORIES.items()):
-    with tabs[idx]:
-        cols = st.columns(2)
-        for i, (word, meaning) in enumerate(words_dict.items()):
-            with cols[i % 2]:
-                if st.checkbox(f"**{word}** : {meaning}", key=f"word_{word}"):
-                    selected_words.append(word)
-
-# 선택된 단어 현황 알림
-num_selected = len(selected_words)
-st.markdown("---")
-if num_selected < 4:
-    st.warning(f"현재 **{num_selected}개** 선택됨 — 최소 **4개** 이상 선택해주세요. ({4 - num_selected}개 더 필요)")
-elif num_selected > 10:
-    st.error(f"현재 **{num_selected}개** 선택됨 — 최대 **10개**까지만 선택
+            "간결한 평어체 (~했다 / ~한다) - 에세이·일기용
